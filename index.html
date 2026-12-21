@@ -1,16 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>산타의 선물 배달 대작전</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Jua & Noto Sans KR for cute, warm Christmas vibes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -37,7 +36,6 @@
     </script>
 
     <style>
-        /* Custom Christmas Styling & Animations */
         body {
             background: linear-gradient(135deg, #072219 0%, #0F3D2E 50%, #143628 100%);
             color: #F8FAFC;
@@ -47,11 +45,8 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        .font-display {
-            font-family: 'Jua', sans-serif;
-        }
+        .font-display { font-family: 'Jua', sans-serif; }
 
-        /* Snowfall Background Canvas */
         #snowCanvas {
             position: fixed;
             top: 0;
@@ -62,7 +57,6 @@
             z-index: 0;
         }
 
-        /* Card & Paper Textures */
         .paper-card {
             background: #FFFBEB;
             background-image: radial-gradient(#FDE68A 0.5px, transparent 0.5px);
@@ -71,17 +65,13 @@
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), inset 0 0 0 4px #D97706;
         }
 
-        /* Stamp Animation */
         @keyframes stampSlam {
             0% { transform: scale(3) rotate(-20deg); opacity: 0; }
             60% { transform: scale(0.9) rotate(-8deg); opacity: 1; }
             100% { transform: scale(1) rotate(-12deg); opacity: 0.92; }
         }
-        .stamp-animate {
-            animation: stampSlam 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        }
+        .stamp-animate { animation: stampSlam 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
 
-        /* Shake Animation for Wrong Answer */
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20% { transform: translateX(-10px); }
@@ -89,47 +79,30 @@
             60% { transform: translateX(-8px); }
             80% { transform: translateX(8px); }
         }
-        .animate-shake {
-            animation: shake 0.4s ease-in-out;
-        }
+        .animate-shake { animation: shake 0.4s ease-in-out; }
 
-        /* Floating Score Feedback */
         @keyframes floatUp {
             0% { transform: translateY(0) scale(0.8); opacity: 1; }
             100% { transform: translateY(-60px) scale(1.2); opacity: 0; }
         }
-        .float-score {
-            animation: floatUp 0.8s ease-out forwards;
-            pointer-events: none;
-        }
+        .float-score { animation: floatUp 0.8s ease-out forwards; pointer-events: none; }
 
-        /* Conveyor Belt Stripes */
         @keyframes conveyorMove {
             0% { background-position: 0 0; }
             100% { background-position: 40px 0; }
         }
         .conveyor-belt {
-            background: repeating-linear-gradient(
-                90deg,
-                #334155,
-                #334155 20px,
-                #475569 20px,
-                #475569 40px
-            );
+            background: repeating-linear-gradient(90deg, #334155, #334155 20px, #475569 20px, #475569 40px);
             animation: conveyorMove 0.6s linear infinite;
             box-shadow: inset 0 6px 10px rgba(0,0,0,0.5), 0 4px 10px rgba(0,0,0,0.4);
         }
 
-        /* Character Jump for Success */
         @keyframes happyJump {
             0%, 100% { transform: translateY(0) scale(1); }
             50% { transform: translateY(-18px) scale(1.1); }
         }
-        .animate-happy {
-            animation: happyJump 0.45s ease-in-out;
-        }
+        .animate-happy { animation: happyJump 0.45s ease-in-out; }
 
-        /* Tactile Christmas Buttons */
         .btn-xmas {
             transition: all 0.12s ease;
             box-shadow: 0 5px 0 rgba(0,0,0,0.35);
@@ -139,16 +112,12 @@
             box-shadow: 0 1px 0 rgba(0,0,0,0.35);
         }
 
-        /* Target Zone Pulse */
         @keyframes targetPulse {
             0%, 100% { box-shadow: 0 0 0 0 rgba(252, 211, 77, 0.7); }
             50% { box-shadow: 0 0 18px 6px rgba(252, 211, 77, 0.4); }
         }
-        .target-pulse {
-            animation: targetPulse 1.2s infinite;
-        }
+        .target-pulse { animation: targetPulse 1.2s infinite; }
 
-        /* Last Spurt Red Pulsing Border */
         @keyframes lastSpurtBorder {
             0%, 100% {
                 border-color: #EF4444;
@@ -156,26 +125,18 @@
             }
             50% {
                 border-color: #FCA5A5;
-                box-shadow: 0 0 38px rgba(220, 38, 38, 0.95), inset 0 0 36px rgba(220, 38, 38, 0.6);
+                box-shadow: 0 0 38px rgba(220, 38, 38, 0.95), inset 0 0 36px rgba(239, 68, 68, 0.6);
             }
         }
-        .last-spurt-active {
-            animation: lastSpurtBorder 0.7s ease-in-out infinite !important;
-        }
+        .last-spurt-active { animation: lastSpurtBorder 0.7s ease-in-out infinite !important; }
 
-        /* Last Spurt Center Text Pulse */
         @keyframes lastSpurtText {
             0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.92; }
             50% { transform: translate(-50%, -50%) scale(1.12); opacity: 1; }
         }
-        .last-spurt-text {
-            animation: lastSpurtText 0.6s ease-in-out infinite;
-        }
+        .last-spurt-text { animation: lastSpurtText 0.6s ease-in-out infinite; }
 
-        /* Custom Scrollbar for Leaderboard */
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-        }
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
         .custom-scroll::-webkit-scrollbar-track {
             background: rgba(255,255,255,0.1);
             border-radius: 10px;
@@ -186,18 +147,14 @@
         }
     </style>
 </head>
+
 <body class="min-h-screen flex flex-col relative">
-    <!-- Snowfall Canvas -->
     <canvas id="snowCanvas"></canvas>
 
-    <!-- Main Container -->
     <div id="app" class="relative z-10 flex-1 flex flex-col w-full max-w-5xl mx-auto p-3 sm:p-5">
 
-        <!-- =========================================
-             1. MAIN LOBBY SCREEN
-        ========================================== -->
+        <!-- MAIN LOBBY -->
         <section id="lobbyScreen" class="flex-1 flex flex-col items-center justify-center py-4">
-            <!-- Header Title -->
             <div class="text-center mb-6">
                 <div class="inline-flex items-center gap-2 bg-xmas-red/90 text-xmas-goldLight px-4 py-1 rounded-full text-sm font-bold shadow-lg mb-2 border border-xmas-gold/50">
                     <span>🎄</span> 크리스마스 특별 미니게임 모음 <span>🎅</span>
@@ -210,22 +167,20 @@
                 </p>
             </div>
 
-            <!-- Nickname & Sound Control Bar -->
             <div class="w-full max-w-md bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 mb-6 shadow-xl flex flex-col sm:flex-row items-center gap-3">
                 <div class="flex-1 w-full">
                     <label for="nicknameInput" class="block text-xs text-xmas-goldLight font-bold mb-1">플레이어 닉네임</label>
                     <input type="text" id="nicknameInput" maxlength="12" placeholder="닉네임 입력 (예: 루돌프)" value="산타도우미"
                         class="w-full px-3 py-2 rounded-xl bg-white/95 text-gray-900 font-bold focus:outline-none focus:ring-2 focus:ring-xmas-gold">
                 </div>
-                <button id="soundToggleBtn" onclick="toggleSound()" 
+                <button id="soundToggleBtn" onclick="toggleSound()"
                     class="w-full sm:w-auto mt-0 sm:mt-5 px-4 py-2 rounded-xl bg-xmas-greenLight hover:bg-emerald-700 border border-emerald-400/40 text-white font-bold text-sm flex items-center justify-center gap-2 btn-xmas">
                     <span id="soundIcon">🔊</span> <span id="soundText">효과음 켜짐</span>
                 </button>
             </div>
 
-            <!-- 4 Mini-Game Selection Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-                <!-- Game 1 -->
+
                 <div class="bg-xmas-greenLight/90 backdrop-blur-md border-2 border-xmas-gold/40 rounded-3xl p-5 shadow-2xl flex flex-col justify-between hover:border-xmas-gold transition">
                     <div>
                         <div class="flex items-start justify-between mb-3">
@@ -238,16 +193,11 @@
                         </p>
                     </div>
                     <div class="flex gap-2 mt-5">
-                        <button onclick="startGame('wish')" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">
-                            시작하기
-                        </button>
-                        <button onclick="openLeaderboard('wish')" class="px-4 py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-bold rounded-2xl btn-xmas" title="랭킹 보기">
-                            🏆
-                        </button>
+                        <button onclick="startGame('wish')" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">시작하기</button>
+                        <button onclick="openLeaderboard('wish')" class="px-4 py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-bold rounded-2xl btn-xmas" title="랭킹 보기">🏆</button>
                     </div>
                 </div>
 
-                <!-- Game 2 -->
                 <div class="bg-xmas-greenLight/90 backdrop-blur-md border-2 border-xmas-gold/40 rounded-3xl p-5 shadow-2xl flex flex-col justify-between hover:border-xmas-gold transition">
                     <div>
                         <div class="flex items-start justify-between mb-3">
@@ -260,16 +210,11 @@
                         </p>
                     </div>
                     <div class="flex gap-2 mt-5">
-                        <button onclick="startGame('gift')" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">
-                            시작하기
-                        </button>
-                        <button onclick="openLeaderboard('gift')" class="px-4 py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-bold rounded-2xl btn-xmas" title="랭킹 보기">
-                            🏆
-                        </button>
+                        <button onclick="startGame('gift')" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">시작하기</button>
+                        <button onclick="openLeaderboard('gift')" class="px-4 py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-bold rounded-2xl btn-xmas" title="랭킹 보기">🏆</button>
                     </div>
                 </div>
 
-                <!-- Game 3 -->
                 <div class="bg-xmas-greenLight/90 backdrop-blur-md border-2 border-xmas-gold/40 rounded-3xl p-5 shadow-2xl flex flex-col justify-between hover:border-xmas-gold transition">
                     <div>
                         <div class="flex items-start justify-between mb-3">
@@ -282,16 +227,11 @@
                         </p>
                     </div>
                     <div class="flex gap-2 mt-5">
-                        <button onclick="startGame('wrap')" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">
-                            시작하기
-                        </button>
-                        <button onclick="openLeaderboard('wrap')" class="px-4 py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-bold rounded-2xl btn-xmas" title="랭킹 보기">
-                            🏆
-                        </button>
+                        <button onclick="startGame('wrap')" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">시작하기</button>
+                        <button onclick="openLeaderboard('wrap')" class="px-4 py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-bold rounded-2xl btn-xmas" title="랭킹 보기">🏆</button>
                     </div>
                 </div>
 
-                <!-- Game 4 -->
                 <div class="bg-xmas-greenLight/90 backdrop-blur-md border-2 border-xmas-gold/40 rounded-3xl p-5 shadow-2xl flex flex-col justify-between hover:border-xmas-gold transition">
                     <div>
                         <div class="flex items-start justify-between mb-3">
@@ -304,22 +244,15 @@
                         </p>
                     </div>
                     <div class="flex gap-2 mt-5">
-                        <button onclick="startGame('delivery')" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">
-                            시작하기
-                        </button>
-                        <button onclick="openLeaderboard('delivery')" class="px-4 py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-bold rounded-2xl btn-xmas" title="랭킹 보기">
-                            🏆
-                        </button>
+                        <button onclick="startGame('delivery')" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">시작하기</button>
+                        <button onclick="openLeaderboard('delivery')" class="px-4 py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-bold rounded-2xl btn-xmas" title="랭킹 보기">🏆</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- =========================================
-             2. ACTIVE GAME SCREEN (HUD + Game Areas)
-        ========================================== -->
+        <!-- ACTIVE GAME SCREEN -->
         <section id="gameScreen" class="hidden flex-1 flex flex-col">
-            <!-- Common Top HUD -->
             <header class="bg-black/40 backdrop-blur-md border border-white/20 rounded-2xl p-3 mb-4 flex items-center justify-between gap-2 shadow-xl">
                 <button onclick="returnToLobby()" class="px-3 py-2 bg-white/15 hover:bg-white/25 rounded-xl text-sm font-bold flex items-center gap-1 transition">
                     <span>🏠</span> <span class="hidden sm:inline">메인으로</span>
@@ -340,27 +273,19 @@
                 </div>
             </header>
 
-            <!-- Floating Feedback Container -->
             <div id="feedbackOverlay" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center"></div>
 
-            <!-- GAME 1: 소원 분류 (Wish Sorting) -->
+            <!-- GAME 1 -->
             <div id="area-wish" class="game-area hidden flex-1 flex flex-col items-center justify-center gap-4">
                 <div class="relative w-full max-w-3xl flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8">
-                    <!-- Left Button: 합격 (선물 지급) -->
                     <button onclick="judgeWish(true)" class="order-2 md:order-1 w-full md:w-36 py-4 md:py-8 rounded-3xl bg-emerald-600 hover:bg-emerald-500 border-4 border-emerald-300 text-white font-display text-2xl shadow-2xl btn-xmas flex md:flex-col items-center justify-center gap-2">
                         <span class="text-3xl md:text-4xl">💮</span>
                         <span>합격</span>
                         <span class="text-xs font-sans font-bold opacity-85 hidden md:inline">(← 방향키)</span>
                     </button>
 
-                    <!-- Resume Card held by Santa's Hands -->
                     <div class="order-1 md:order-2 relative w-full max-w-md">
-                        <!-- Kaomoji Popup -->
-                        <div id="wishKaomoji" class="hidden absolute -top-12 left-1/2 -translate-x-1/2 z-30 bg-white text-gray-900 font-bold text-xl sm:text-2xl px-4 py-1.5 rounded-full shadow-2xl border-4 border-xmas-gold whitespace-nowrap">
-                            (≧◡≦)
-                        </div>
-
-                        <!-- Resume Paper -->
+                        <div id="wishKaomoji" class="hidden absolute -top-12 left-1/2 -translate-x-1/2 z-30 bg-white text-gray-900 font-bold text-xl sm:text-2xl px-4 py-1.5 rounded-full shadow-2xl border-4 border-xmas-gold whitespace-nowrap">(≧◡≦)</div>
                         <div id="wishCard" class="paper-card rounded-3xl p-6 relative overflow-hidden min-h-[300px] flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center justify-between border-b-2 border-amber-700/30 pb-3 mb-4">
@@ -370,42 +295,29 @@
                                     </div>
                                     <div id="wishChildEmoji" class="text-4xl">👦</div>
                                 </div>
-                                
                                 <div class="mb-4">
                                     <h4 class="text-xs font-black text-amber-900 uppercase mb-1.5">📋 올해 한 일</h4>
-                                    <ul id="wishDeedsList" class="space-y-2 text-sm sm:text-base font-medium text-gray-800">
-                                        <!-- Deeds injected by JS -->
-                                    </ul>
+                                    <ul id="wishDeedsList" class="space-y-2 text-sm sm:text-base font-medium text-gray-800"></ul>
                                 </div>
                             </div>
-
                             <div class="bg-amber-100/90 border border-amber-400 rounded-2xl p-3">
                                 <span class="text-xs font-bold text-amber-900">🎁 받고 싶은 소원</span>
                                 <p id="wishItem" class="font-display text-xl text-xmas-red mt-0.5">빨간색 변신 로봇</p>
                             </div>
-
-                            <!-- Stamp Overlay -->
                             <div id="wishStamp" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none z-20">
-                                <div id="wishStampText" class="border-8 rounded-2xl px-6 py-2 font-display text-5xl tracking-widest uppercase shadow-lg">
-                                    합격
-                                </div>
+                                <div id="wishStampText" class="border-8 rounded-2xl px-6 py-2 font-display text-5xl tracking-widest uppercase shadow-lg">합격</div>
                             </div>
                         </div>
-
-                        <!-- Santa's Gloved Hands holding the card -->
                         <div class="flex justify-between px-6 -mt-5 relative z-20 pointer-events-none">
                             <div class="w-16 h-12 bg-white rounded-full border-4 border-gray-300 shadow-lg flex items-center justify-center relative">
-                                <div class="absolute -bottom-2 w-14 h-5 bg-xmas-red rounded-full border-2 border-white"></div>
-                                <span class="text-xl">🧤</span>
+                                <div class="absolute -bottom-2 w-14 h-5 bg-xmas-red rounded-full border-2 border-white"></div><span class="text-xl">🧤</span>
                             </div>
                             <div class="w-16 h-12 bg-white rounded-full border-4 border-gray-300 shadow-lg flex items-center justify-center relative">
-                                <div class="absolute -bottom-2 w-14 h-5 bg-xmas-red rounded-full border-2 border-white"></div>
-                                <span class="text-xl">🧤</span>
+                                <div class="absolute -bottom-2 w-14 h-5 bg-xmas-red rounded-full border-2 border-white"></div><span class="text-xl">🧤</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Right Button: 불합격 (석탄 지급) -->
                     <button onclick="judgeWish(false)" class="order-3 w-full md:w-36 py-4 md:py-8 rounded-3xl bg-xmas-red hover:bg-red-600 border-4 border-red-300 text-white font-display text-2xl shadow-2xl btn-xmas flex md:flex-col items-center justify-center gap-2">
                         <span class="text-3xl md:text-4xl">❌</span>
                         <span>불합격</span>
@@ -414,227 +326,132 @@
                 </div>
             </div>
 
-            <!-- GAME 2: 소원에 따른 선물 고르기 (Gift Selection) -->
+            <!-- GAME 2 -->
             <div id="area-gift" class="game-area hidden flex-1 flex flex-col items-center justify-center gap-4">
                 <div class="w-full max-w-2xl bg-xmas-greenLight/95 border-4 border-xmas-gold/70 rounded-3xl p-5 sm:p-6 shadow-2xl relative">
-                    <!-- Factory Header & Progress -->
                     <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-2">
-                            <span class="text-3xl">🧝</span>
-                            <span class="font-display text-xl text-xmas-goldLight">요정 & 노움 장난감 공장</span>
-                        </div>
-                        <div id="giftProgressBadge" class="bg-black/30 px-3 py-1 rounded-full text-sm font-bold text-white">
-                            확인 단계: 1 / 3
-                        </div>
+                        <div class="flex items-center gap-2"><span class="text-3xl">🧝</span><span class="font-display text-xl text-xmas-goldLight">요정 & 노움 장난감 공장</span></div>
+                        <div id="giftProgressBadge" class="bg-black/30 px-3 py-1 rounded-full text-sm font-bold text-white">확인 단계: 1 / 3</div>
                     </div>
-
-                    <!-- Wish List Scroll -->
                     <div class="paper-card rounded-2xl p-4 sm:p-5 mb-5">
                         <div class="text-xs font-bold text-amber-800 mb-1">📜 아이의 소원 리스트</div>
-                        <p id="giftWishDesc" class="font-display text-xl sm:text-2xl text-gray-900 leading-snug">
-                            "파란색이고, 아주 크고, 소리가 나는 로봇을 원해요!"
-                        </p>
+                        <p id="giftWishDesc" class="font-display text-xl sm:text-2xl text-gray-900 leading-snug">"파란색이고, 아주 크고, 소리가 나는 로봇을 원해요!"</p>
                     </div>
-
-                    <!-- Checklist of 3 Elements -->
-                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-5" id="giftChecklist">
-                        <!-- Generated by JS -->
-                    </div>
-
-                    <!-- Gnome/Elf Question Box -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-5" id="giftChecklist"></div>
                     <div id="giftQuestionBox" class="bg-white/95 text-gray-900 rounded-2xl p-5 text-center shadow-inner relative">
-                        <div id="giftKaomoji" class="hidden absolute -top-8 left-1/2 -translate-x-1/2 bg-xmas-gold text-gray-900 font-bold text-lg px-4 py-1 rounded-full shadow-lg">
-                            (≧◡≦)
-                        </div>
+                        <div id="giftKaomoji" class="hidden absolute -top-8 left-1/2 -translate-x-1/2 bg-xmas-gold text-gray-900 font-bold text-lg px-4 py-1 rounded-full shadow-lg">(≧◡≦)</div>
                         <div class="text-3xl mb-1" id="giftWorkerIcon">🧙‍♂️</div>
-                        <p id="giftQuestionText" class="font-bold text-lg sm:text-xl mb-5">
-                            이 선물에는 <span class="text-xmas-red">[빨간색]</span>이(가) 들어가야 할까요?
-                        </p>
+                        <p id="giftQuestionText" class="font-bold text-lg sm:text-xl mb-5">이 선물에는 <span class="text-xmas-red">[빨간색]</span>이(가) 들어가야 할까요?</p>
                         <div class="flex justify-center gap-4">
-                            <button onclick="answerGift(true)" class="flex-1 max-w-[160px] py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-display text-2xl rounded-2xl border-b-4 border-emerald-800 btn-xmas">
-                                YES ⭕
-                            </button>
-                            <button onclick="answerGift(false)" class="flex-1 max-w-[160px] py-4 bg-xmas-red hover:bg-red-600 text-white font-display text-2xl rounded-2xl border-b-4 border-red-900 btn-xmas">
-                                NO ❌
-                            </button>
+                            <button onclick="answerGift(true)" class="flex-1 max-w-[160px] py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-display text-2xl rounded-2xl border-b-4 border-emerald-800 btn-xmas">YES ⭕</button>
+                            <button onclick="answerGift(false)" class="flex-1 max-w-[160px] py-4 bg-xmas-red hover:bg-red-600 text-white font-display text-2xl rounded-2xl border-b-4 border-red-900 btn-xmas">NO ❌</button>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- GAME 3: 선물 포장 (Gift Wrapping) -->
+            <!-- GAME 3 -->
             <div id="area-wrap" class="game-area hidden flex-1 flex flex-col items-center justify-center gap-6">
                 <div class="w-full max-w-4xl bg-black/30 border-4 border-xmas-gold/50 rounded-3xl p-4 sm:p-6 shadow-2xl overflow-hidden">
                     <div class="text-center mb-4">
                         <span class="bg-xmas-red text-white px-3 py-1 rounded-full text-xs font-bold">타이밍 게임</span>
-                        <h3 class="font-display text-xl sm:text-2xl text-xmas-goldLight mt-1">
-                            선물이 빛나는 기계 존에 들어오면 <span class="text-white underline">'지금!'</span>을 누르세요!
-                        </h3>
+                        <h3 class="font-display text-xl sm:text-2xl text-xmas-goldLight mt-1">선물이 빛나는 기계 존에 들어오면 <span class="text-white underline">'지금!'</span>을 누르세요!</h3>
                     </div>
-
-                    <!-- Conveyor Belt Arena -->
-                    <div class="relative w-full h-56 sm:h-64 bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl border-2 border-slate-600 overflow-hidden shadow-inner">
-                        <!-- 3 Machine Stations -->
+                    <div class="relative w-full h-56 sm:h-64 bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl border-2 border-slate-600 overflow-hidden">
                         <div class="absolute inset-x-0 top-3 flex justify-around px-2 sm:px-8 pointer-events-none z-10">
-                            <!-- Station 0 -->
                             <div class="flex flex-col items-center">
                                 <div id="wrapChar-0" class="text-4xl sm:text-5xl transition-transform">🧝‍♀️</div>
                                 <div id="wrapMood-0" class="text-xs font-bold bg-black/50 text-white px-2 py-0.5 rounded-full mt-1">상자담기</div>
                                 <div class="w-16 sm:w-24 h-36 border-x-4 border-dashed border-xmas-gold/40 bg-xmas-gold/10 rounded-b-xl mt-1 target-pulse" id="wrapZone-0"></div>
                             </div>
-                            <!-- Station 1 -->
                             <div class="flex flex-col items-center">
                                 <div id="wrapChar-1" class="text-4xl sm:text-5xl transition-transform">🧙‍♂️</div>
                                 <div id="wrapMood-1" class="text-xs font-bold bg-black/50 text-white px-2 py-0.5 rounded-full mt-1">포장지</div>
                                 <div class="w-16 sm:w-24 h-36 border-x-4 border-dashed border-xmas-gold/40 bg-xmas-gold/10 rounded-b-xl mt-1 target-pulse" id="wrapZone-1"></div>
                             </div>
-                            <!-- Station 2 -->
                             <div class="flex flex-col items-center">
                                 <div id="wrapChar-2" class="text-4xl sm:text-5xl transition-transform">🧝</div>
                                 <div id="wrapMood-2" class="text-xs font-bold bg-black/50 text-white px-2 py-0.5 rounded-full mt-1">리본묶기</div>
                                 <div class="w-16 sm:w-24 h-36 border-x-4 border-dashed border-xmas-gold/40 bg-xmas-gold/10 rounded-b-xl mt-1 target-pulse" id="wrapZone-2"></div>
                             </div>
                         </div>
-
-                        <!-- Moving Gift Box -->
-                        <div id="wrapGiftBox" class="absolute bottom-14 left-0 text-5xl sm:text-6xl z-20 transition-transform will-change-transform select-none drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]">
-                            🧸
-                        </div>
-
-                        <!-- Conveyor Belt Floor -->
+                        <div id="wrapGiftBox" class="absolute bottom-14 left-0 text-5xl sm:text-6xl z-20 transition-transform will-change-transform select-none drop-shadow-[0_6px_8px_rgba(0,0,0,0.7)]">🧸</div>
                         <div class="conveyor-belt absolute bottom-0 inset-x-0 h-12 border-t-4 border-slate-500"></div>
                     </div>
-
-                    <!-- Big NOW Button -->
                     <div class="mt-6 flex justify-center">
-                        <button id="wrapActionBtn" onclick="triggerWrapAction()" class="w-full max-w-sm py-5 rounded-3xl bg-gradient-to-b from-xmas-gold to-amber-600 hover:from-xmas-goldLight hover:to-amber-500 text-gray-900 font-display text-3xl sm:text-4xl border-4 border-white shadow-2xl btn-xmas">
-                            지금! (스페이스바)
-                        </button>
+                        <button id="wrapActionBtn" onclick="triggerWrapAction()" class="w-full max-w-sm py-5 rounded-3xl bg-gradient-to-b from-xmas-gold to-amber-600 hover:from-xmas-goldLight hover:to-amber-500 text-gray-900 font-display text-3xl sm:text-4xl border-4 border-white shadow-2xl btn-xmas">지금! (스페이스바)</button>
                     </div>
                 </div>
             </div>
 
-            <!-- GAME 4: 선물 배달 (Gift Delivery) -->
+            <!-- GAME 4 -->
             <div id="area-delivery" class="game-area hidden flex-1 flex flex-col items-center justify-center gap-5">
                 <div id="deliveryContainer" class="w-full max-w-4xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 border-4 border-xmas-gold/50 rounded-3xl p-4 sm:p-5 shadow-2xl transition-colors relative">
                     <div class="text-center mb-3">
-                        <h3 class="font-display text-xl sm:text-2xl text-xmas-goldLight">
-                            화살표(⬇️)가 있는 집이 산타 밑에 오면 <span class="text-white underline">'지금!'</span>을 누르세요!
-                        </h3>
+                        <h3 class="font-display text-xl sm:text-2xl text-xmas-goldLight">화살표(⬇️)가 있는 집이 산타 밑에 오면 <span class="text-white underline">'지금!'</span>을 누르세요!</h3>
                     </div>
-
-                    <!-- Delivery Sky & Village Arena -->
                     <div id="deliveryArena" class="relative w-full h-72 sm:h-80 rounded-2xl overflow-hidden border-2 border-indigo-400/40 bg-gradient-to-b from-indigo-950 via-blue-950 to-slate-900">
-                        <!-- Last Spurt Overlay Text (Center) -->
                         <div id="lastSpurtBanner" class="hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none select-none">
-                            <span style="color: #e60000; font-weight: 900;" class="text-4xl sm:text-6xl whitespace-nowrap">
-                                라스트 스퍼트!
-                            </span>
+                            <span style="color: #e60000; font-weight: 900;" class="text-4xl sm:text-6xl whitespace-nowrap">라스트 스퍼트!</span>
                         </div>
-
-                        <!-- Moon & Stars -->
                         <div class="absolute top-4 right-8 text-4xl opacity-90">🌕</div>
                         <div class="absolute top-6 left-10 text-xl opacity-70">✨</div>
                         <div class="absolute top-12 left-1/3 text-sm opacity-60">⭐</div>
-
-                        <!-- Drop Guide Line -->
                         <div id="deliveryDropZone" class="absolute top-16 bottom-0 left-1/2 -translate-x-1/2 w-24 sm:w-28 border-x-4 border-dashed border-xmas-gold/60 bg-xmas-gold/10 pointer-events-none z-10"></div>
-
-                        <!-- Santa on Sleigh (Top Center) -->
-                        <div id="deliverySanta" class="absolute top-4 left-1/2 -translate-x-1/2 text-5xl sm:text-6xl z-20 drop-shadow-[0_6px_12px_rgba(255,255,255,0.4)] flex items-center gap-1 whitespace-nowrap">
-                            <span>🎅</span><span>🛷</span><span>🦌</span>
-                        </div>
-
-                        <!-- Falling Gift Container -->
+                        <div id="deliverySanta" class="absolute top-4 left-1/2 -translate-x-1/2 text-5xl sm:text-6xl z-20 drop-shadow-[0_6px_12px_rgba(255,255,255,0.4)] flex items-center gap-1 whitespace-nowrap"><span>🎅</span><span>🛷</span><span>🦌</span></div>
                         <div id="fallingGiftLayer" class="absolute inset-0 pointer-events-none z-30"></div>
-
-                        <!-- Houses Container (Moving Right) -->
                         <div id="housesLayer" class="absolute bottom-4 inset-x-0 h-32 z-10 overflow-hidden"></div>
-
-                        <!-- Snowy Ground -->
                         <div class="absolute bottom-0 inset-x-0 h-6 bg-gradient-to-b from-white to-slate-200 rounded-t-lg z-10"></div>
                     </div>
-
-                    <!-- Big NOW Button -->
                     <div class="mt-5 flex justify-center">
-                        <button id="deliveryActionBtn" onclick="triggerDeliveryAction()" class="w-full max-w-sm py-5 rounded-3xl bg-gradient-to-b from-xmas-redLight to-xmas-red hover:from-red-500 hover:to-red-700 text-white font-display text-3xl sm:text-4xl border-4 border-xmas-goldLight shadow-2xl btn-xmas">
-                            지금! (스페이스바)
-                        </button>
+                        <button id="deliveryActionBtn" onclick="triggerDeliveryAction()" class="w-full max-w-sm py-5 rounded-3xl bg-gradient-to-b from-xmas-redLight to-xmas-red hover:from-red-500 hover:to-red-700 text-white font-display text-3xl sm:text-4xl border-4 border-xmas-goldLight shadow-2xl btn-xmas">지금! (스페이스바)</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- =========================================
-             3. RESULT MODAL (Game Over)
-        ========================================== -->
+        <!-- RESULT MODAL -->
         <div id="resultModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="bg-xmas-greenLight border-4 border-xmas-gold rounded-3xl p-6 sm:p-8 w-full max-w-md text-center shadow-2xl">
                 <div class="text-6xl mb-2">🎄</div>
                 <h2 class="font-display text-3xl text-xmas-goldLight mb-1">게임 종료!</h2>
                 <p id="resultGameName" class="text-white/90 font-bold mb-4">소원 분류</p>
-
                 <div class="bg-black/30 rounded-2xl p-4 mb-6">
                     <div class="text-sm text-xmas-cream/80 mb-1"><span id="resultNickname" class="text-xmas-goldLight font-bold">산타도우미</span>님의 최종 점수</div>
                     <div id="resultScore" class="font-display text-5xl text-white">0</div>
                 </div>
-
                 <div class="flex flex-col gap-2.5">
-                    <button onclick="openLeaderboard(currentGameType)" class="w-full py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-display text-xl rounded-2xl btn-xmas">
-                        🏆 스코어보드 보기
-                    </button>
+                    <button onclick="openLeaderboard(currentGameType)" class="w-full py-3 bg-xmas-gold hover:bg-amber-400 text-gray-900 font-display text-xl rounded-2xl btn-xmas">🏆 스코어보드 보기</button>
                     <div class="flex gap-2.5">
-                        <button onclick="restartCurrentGame()" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">
-                            다시 하기
-                        </button>
-                        <button onclick="closeResultAndLobby()" class="flex-1 py-3 bg-white/20 hover:bg-white/30 text-white font-display text-lg rounded-2xl btn-xmas">
-                            메인으로
-                        </button>
+                        <button onclick="restartCurrentGame()" class="flex-1 py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">다시 하기</button>
+                        <button onclick="closeResultAndLobby()" class="flex-1 py-3 bg-white/20 hover:bg-white/30 text-white font-display text-lg rounded-2xl btn-xmas">메인으로</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- =========================================
-             4. LEADERBOARD MODAL
-        ========================================== -->
+        <!-- LEADERBOARD MODAL -->
         <div id="leaderboardModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
             <div class="bg-xmas-green border-4 border-xmas-gold rounded-3xl p-5 sm:p-6 w-full max-w-md shadow-2xl flex flex-col max-h-[85vh]">
                 <div class="flex items-center justify-between border-b border-white/20 pb-3 mb-3">
-                    <h2 class="font-display text-2xl text-xmas-goldLight flex items-center gap-2">
-                        <span>🏆</span> <span id="lbTitle">랭킹 보드</span>
-                    </h2>
+                    <h2 class="font-display text-2xl text-xmas-goldLight flex items-center gap-2"><span>🏆</span> <span id="lbTitle">랭킹 보드</span></h2>
                     <button onclick="closeLeaderboard()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white font-bold">✕</button>
                 </div>
-
-                <!-- Tabs -->
                 <div class="grid grid-cols-4 gap-1 mb-3 text-xs font-bold">
                     <button onclick="openLeaderboard('wish')" id="lbTab-wish" class="py-2 rounded-xl bg-white/10 text-white">소원분류</button>
                     <button onclick="openLeaderboard('gift')" id="lbTab-gift" class="py-2 rounded-xl bg-white/10 text-white">선물고르기</button>
                     <button onclick="openLeaderboard('wrap')" id="lbTab-wrap" class="py-2 rounded-xl bg-white/10 text-white">선물포장</button>
                     <button onclick="openLeaderboard('delivery')" id="lbTab-delivery" class="py-2 rounded-xl bg-white/10 text-white">선물배달</button>
                 </div>
-
-                <!-- Scores List -->
-                <div id="lbList" class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-1 min-h-[200px]">
-                    <!-- Filled by JS -->
-                </div>
-
-                <button onclick="closeLeaderboard()" class="mt-4 w-full py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">
-                    닫기
-                </button>
+                <div id="lbList" class="flex-1 overflow-y-auto custom-scroll space-y-2 pr-1 min-h-[200px]"></div>
+                <button onclick="closeLeaderboard()" class="mt-4 w-full py-3 bg-xmas-red hover:bg-xmas-redLight text-white font-display text-lg rounded-2xl btn-xmas">닫기</button>
             </div>
         </div>
     </div>
 
-    <!-- =========================================
-         JAVASCRIPT LOGIC
-    ========================================== -->
+    <!-- JAVASCRIPT LOGIC -->
     <script>
-        /* -----------------------------------------
-           1. GLOBAL STATE & CONFIG
-        ----------------------------------------- */
-        const GAME_DURATION = 60; // 1 minute (60 seconds)
+        const GAME_DURATION = 60;
         const GAME_NAMES = {
             wish: '소원 분류',
             gift: '소원에 따른 선물 고르기',
@@ -649,21 +466,15 @@
         let soundEnabled = true;
         let audioCtx = null;
 
-        // Loop controllers for real-time games
         let wrapAnimFrame = null;
         let deliveryAnimFrame = null;
 
-        /* -----------------------------------------
-           2. WEB AUDIO API (CHRISTMAS SFX)
-        ----------------------------------------- */
         function initAudio() {
             if (!audioCtx) {
                 const AudioContext = window.AudioContext || window.webkitAudioContext;
                 audioCtx = new AudioContext();
             }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
         }
 
         function toggleSound() {
@@ -683,17 +494,15 @@
                 gain.connect(audioCtx.destination);
 
                 if (type === 'correct') {
-                    // Ding-dong chime
                     osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(523.25, now); // C5
-                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
-                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
                     gain.gain.setValueAtTime(0.2, now);
                     gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
                     osc.start(now);
                     osc.stop(now + 0.35);
                 } else if (type === 'wrong') {
-                    // Soft buzz
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(180, now);
                     osc.frequency.linearRampToValueAtTime(130, now + 0.2);
@@ -724,9 +533,7 @@
             }
         }
 
-        /* -----------------------------------------
-           3. SNOWFALL CANVAS ANIMATION
-        ----------------------------------------- */
+        // SNOWFALL
         const snowCanvas = document.getElementById('snowCanvas');
         const snowCtx = snowCanvas.getContext('2d');
         let snowflakes = [];
@@ -769,9 +576,7 @@
         }
         animateSnow();
 
-        /* -----------------------------------------
-           4. SCOREBOARD (localStorage)
-        ----------------------------------------- */
+        // SCOREBOARD
         function getStorageKey(gameType) {
             return `santa_xmas_lb_${gameType}`;
         }
@@ -812,7 +617,6 @@
             document.getElementById('leaderboardModal').classList.remove('hidden');
             document.getElementById('lbTitle').textContent = `${GAME_NAMES[gameType]} 랭킹`;
 
-            // Update tab styles
             ['wish', 'gift', 'wrap', 'delivery'].forEach(t => {
                 const tab = document.getElementById(`lbTab-${t}`);
                 if (t === gameType) {
@@ -824,6 +628,7 @@
 
             const list = getLeaderboard(gameType);
             const container = document.getElementById('lbList');
+
             if (list.length === 0) {
                 container.innerHTML = `<div class="text-center text-white/60 py-10 font-bold">아직 기록이 없습니다.<br>첫 번째 주인공이 되어보세요! 🎅</div>`;
                 return;
@@ -852,12 +657,12 @@
         }
 
         function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+            }[m]));
         }
 
-        /* -----------------------------------------
-           5. COMMON GAME FLOW & HUD
-        ----------------------------------------- */
+        // COMMON GAME FLOW
         function getPlayerNickname() {
             const val = document.getElementById('nicknameInput').value.trim();
             return val || '산타도우미';
@@ -892,6 +697,9 @@
             currentScore = 0;
             timeLeft = GAME_DURATION;
 
+            // 게임 진행 BGM으로 전환
+            changeTempBgm('game');
+
             document.getElementById('lobbyScreen').classList.add('hidden');
             document.getElementById('resultModal').classList.add('hidden');
             document.getElementById('gameScreen').classList.remove('hidden');
@@ -901,25 +709,22 @@
             document.getElementById('hudScore').textContent = '0';
             document.getElementById('hudTimer').textContent = formatTime(timeLeft);
 
-            // Hide all game areas, show active one
             document.querySelectorAll('.game-area').forEach(el => el.classList.add('hidden'));
             document.getElementById(`area-${gameType}`).classList.remove('hidden');
 
-            // Start countdown timer
             timerInterval = setInterval(() => {
                 timeLeft--;
                 document.getElementById('hudTimer').textContent = formatTime(timeLeft);
+
                 if (timeLeft <= 10) {
                     document.getElementById('hudTimer').classList.add('text-red-400');
                 } else {
                     document.getElementById('hudTimer').classList.remove('text-red-400');
                 }
-                if (timeLeft <= 0) {
-                    endGame();
-                }
+
+                if (timeLeft <= 0) endGame();
             }, 1000);
 
-            // Init specific mini-game
             if (gameType === 'wish') initWishGame();
             if (gameType === 'gift') initGiftGame();
             if (gameType === 'wrap') initWrapGame();
@@ -952,6 +757,9 @@
             stopAllGameLoops();
             playSfx('fanfare');
 
+            // 결과 화면 BGM으로 전환
+            changeTempBgm('result');
+
             const nickname = getPlayerNickname();
             saveScore(currentGameType, nickname, currentScore);
 
@@ -968,6 +776,10 @@
         function returnToLobby() {
             playSfx('click');
             stopAllGameLoops();
+
+            // 로비 BGM으로 전환
+            changeTempBgm('lobby');
+
             document.getElementById('gameScreen').classList.add('hidden');
             document.getElementById('lobbyScreen').classList.remove('hidden');
             updateBestScoreBadges();
@@ -978,7 +790,6 @@
             returnToLobby();
         }
 
-        // Global Keyboard Shortcuts
         window.addEventListener('keydown', (e) => {
             if (document.getElementById('gameScreen').classList.contains('hidden')) return;
             if (!document.getElementById('resultModal').classList.contains('hidden')) return;
@@ -993,9 +804,7 @@
             }
         });
 
-        /* -----------------------------------------
-           GAME 1: 소원 분류 (Wish Sorting)
-        ----------------------------------------- */
+        // GAME 1: WISH SORTING
         const CHILD_NAMES = ['김민수', '이서연', '박지훈', '최하은', '정도윤', '강서윤', '조시우', '윤지민', '장예준', '임수아', '한유찬', '오채원'];
         const CHILD_EMOJIS = ['👦', '👧', '🧒', '👶', '🧒‍♀️', '👦'];
         const WISH_ITEMS = ['빨간색 변신 로봇', '푹신한 곰인형', '초록색 킥보드', '레고 크리스마스 성', '동화책 전집', '별빛 무드등', '무선 조종 자동차', '그림 그리기 세트', '예쁜 겨울 목도리', '공룡 피규어 세트'];
@@ -1024,7 +833,7 @@
         const HAPPY_KAOMOJI = ['(≧◡≦)', '(＾▽＾)', '(*^▽^*)', 'ヽ(^o^)丿', '(o^▽^o)'];
         const SAD_KAOMOJI = ['(；ω；)', '(T_T)', '(ಥ﹏ಥ)', '(´；ω；`)', '(｡•́︿•̀｡)'];
 
-        let currentWishTarget = true; // true = 합격, false = 불합격
+        let currentWishTarget = true;
         let wishLocked = false;
 
         function initWishGame() {
@@ -1039,18 +848,15 @@
             const emoji = CHILD_EMOJIS[Math.floor(Math.random() * CHILD_EMOJIS.length)];
             const wish = WISH_ITEMS[Math.floor(Math.random() * WISH_ITEMS.length)];
 
-            // Randomly decide nice or naughty
             const isNice = Math.random() < 0.55;
             currentWishTarget = isNice;
 
             let deeds = [];
             if (isNice) {
-                // 2~3 good deeds
                 const shuffled = [...GOOD_DEEDS].sort(() => Math.random() - 0.5);
                 deeds = shuffled.slice(0, 2);
                 if (Math.random() < 0.5) deeds.push(shuffled[2]);
             } else {
-                // 1~2 bad deeds (mixed with maybe 1 good)
                 const shuffledBad = [...BAD_DEEDS].sort(() => Math.random() - 0.5);
                 deeds = [shuffledBad[0], shuffledBad[1]];
             }
@@ -1060,7 +866,6 @@
             document.getElementById('wishItem').textContent = wish;
             document.getElementById('wishDeedsList').innerHTML = deeds.map(d => `<li class="flex items-start gap-2"><span>•</span><span>${d}</span></li>`).join('');
 
-            // Reset visual overlays
             document.getElementById('wishStamp').classList.add('hidden');
             document.getElementById('wishKaomoji').classList.add('hidden');
             document.getElementById('wishCard').classList.remove('animate-shake');
@@ -1076,14 +881,12 @@
             const kaomojiEl = document.getElementById('wishKaomoji');
             const cardEl = document.getElementById('wishCard');
 
-            // Show Stamp
             stampEl.classList.remove('hidden');
             stampText.textContent = isApprove ? '합격' : '불합격';
             stampText.className = `border-8 rounded-2xl px-6 py-2 font-display text-5xl tracking-widest uppercase shadow-lg stamp-animate ${
                 isApprove ? 'border-emerald-600 text-emerald-600 bg-emerald-50/70' : 'border-red-600 text-red-600 bg-red-50/70'
             }`;
 
-            // Show Kaomoji & Score
             kaomojiEl.classList.remove('hidden');
             if (isCorrect) {
                 playSfx('correct');
@@ -1103,16 +906,14 @@
             }, 650);
         }
 
-        /* -----------------------------------------
-           GAME 2: 소원에 따른 선물 고르기 (Gift Selection)
-        ----------------------------------------- */
+        // GAME 2: GIFT SELECTION
         const GIFT_COLORS = ['빨간색', '파란색', '노란색', '초록색', '분홍색', '하늘색', '보라색', '무지개색'];
         const GIFT_SIZES = ['아주 큰', '아담하고 작은', '손에 들어올 크기의'];
         const GIFT_FEATURES = ['반짝이는 불빛이 나는', '신나는 소리가 나는', '부드러운 털이 달린', '바퀴가 굴러가는', '귀여운 리본이 묶여 있는', '말랑말랑하고 귀여운'];
         const GIFT_ITEMS = ['로봇', '곰인형', '자동차', '마법봉', '기차', '배게', '동화책', '피규어', '키링', '연필', '신발'];
 
         let currentGiftData = null;
-        let currentGiftStep = 0; // 0, 1, 2
+        let currentGiftStep = 0;
         let giftLocked = false;
 
         function initGiftGame() {
@@ -1128,7 +929,6 @@
             const feature = GIFT_FEATURES[Math.floor(Math.random() * GIFT_FEATURES.length)];
             const item = GIFT_ITEMS[Math.floor(Math.random() * GIFT_ITEMS.length)];
 
-            // Prepare 3 questions (randomly ask correct or wrong attribute)
             const makeQuestion = (category, correctVal, pool) => {
                 const isMatch = Math.random() < 0.5;
                 let askVal = correctVal;
@@ -1156,7 +956,6 @@
         function renderGiftUI() {
             document.getElementById('giftProgressBadge').textContent = `확인 단계: ${Math.min(currentGiftStep + 1, 3)} / 3`;
 
-            // Checklist cards
             const checklistHtml = currentGiftData.questions.map((q, idx) => {
                 let stateClass = 'bg-black/25 border-white/20 text-white/70';
                 let icon = '⏳';
@@ -1198,7 +997,6 @@
                 currentGiftStep++;
 
                 if (currentGiftStep >= 3) {
-                    // Gift completed!
                     giftLocked = true;
                     updateScore(150);
                     kaomojiEl.textContent = '🎁 제작 완료! (*^▽^*)';
@@ -1224,12 +1022,10 @@
             }
         }
 
-        /* -----------------------------------------
-           GAME 3: 선물 포장 (Gift Wrapping)
-        ----------------------------------------- */
+        // GAME 3: WRAPPING
         const WRAP_GIFT_TYPES = ['🧸', '🤖', '🚗', '⚽', '🎮', '🍭', '🧩', '🔮', '🎨', '🎹'];
         const WRAP_STAGES = ['🧸', '📦', '🛍️', '🎁'];
-        let wrapPos = 0; // percentage 0 to 100
+        let wrapPos = 0;
         let wrapSpeed = 0.36;
         let wrapHitStations = [false, false, false];
         let wrapCurrentStage = 0;
@@ -1246,7 +1042,6 @@
             const box = document.getElementById('wrapGiftBox');
             const randomGift = WRAP_GIFT_TYPES[Math.floor(Math.random() * WRAP_GIFT_TYPES.length)];
             box.textContent = randomGift;
-            // Reset moods
             for (let i = 0; i < 3; i++) {
                 document.getElementById(`wrapChar-${i}`).textContent = i === 1 ? '🧙‍♂️' : (i === 0 ? '🧝‍♀️' : '🧝');
                 document.getElementById(`wrapChar-${i}`).classList.remove('animate-happy');
@@ -1255,27 +1050,21 @@
 
         function wrapLoop() {
             if (currentGameType !== 'wrap') return;
-
             wrapPos += wrapSpeed;
             const box = document.getElementById('wrapGiftBox');
             box.style.left = `${wrapPos}%`;
 
-            // Station approximate centers in %: 16%, 50%, 83%
             const stationCenters = [16.5, 50, 83.5];
 
-            // Check missed station
             for (let i = 0; i < 3; i++) {
                 if (!wrapHitStations[i] && wrapPos > stationCenters[i] + 10) {
-                    wrapHitStations[i] = true; // mark as passed/missed
+                    wrapHitStations[i] = true;
                     setWrapMood(i, false);
                     updateScore(-30);
                 }
             }
 
-            if (wrapPos > 105) {
-                resetWrapGift();
-            }
-
+            if (wrapPos > 105) resetWrapGift();
             wrapAnimFrame = requestAnimationFrame(wrapLoop);
         }
 
@@ -1319,9 +1108,7 @@
             }
         }
 
-        /* -----------------------------------------
-           GAME 4: 선물 배달 (Gift Delivery)
-        ----------------------------------------- */
+        // GAME 4: DELIVERY
         let houses = [];
         let deliverySpawnTimer = 0;
         let lastFrameTime = 0;
@@ -1336,7 +1123,6 @@
             deliverySpawnTimer = 0;
             lastFrameTime = performance.now();
 
-            // Spawn initial houses
             spawnHouse(-10, true);
             spawnHouse(25, false);
             spawnHouse(60, true);
@@ -1372,10 +1158,6 @@
             const dt = (now - lastFrameTime) / 1000;
             lastFrameTime = now;
 
-            // Speed progression:
-            // - Base speed = 22 (% per second)
-            // - 0~50s (elapsed 0~50): smoothly accelerates linearly from 100% (1.0x) to 200% (2.0x)
-            // - Last 10s (timeLeft <= 10): holds 200% (2.0x) with Last Spurt effects!
             const BASE_SPEED = 22;
             const isLastSpurt = timeLeft <= 10 && timeLeft > 0;
             let speedMultiplier = 1.0;
@@ -1398,8 +1180,8 @@
                 }
             } else {
                 const elapsedBeforeSpurt = Math.min(Math.max(GAME_DURATION - timeLeft, 0), 50);
-                const progress = elapsedBeforeSpurt / 50; // 0.0 ~ 1.0 over 0~50s
-                speedMultiplier = 1.0 + (1.0 * progress); // 100% -> 200%
+                const progress = elapsedBeforeSpurt / 50;
+                speedMultiplier = 1.0 + (1.0 * progress);
                 clearLastSpurtUI();
             }
 
@@ -1409,19 +1191,17 @@
                 h.x += speed * dt;
                 h.el.style.left = `${h.x}%`;
 
-                // Check if target house passed Santa drop zone (center = 50%)
                 if (h.isTarget && !h.delivered && !h.missed && h.x > 62) {
                     h.missed = true;
                     updateScore(-40);
                 }
 
-                // Remove off-screen houses
                 if (h.x > 115) {
                     h.el.remove();
                     houses.splice(i, 1);
                 }
             }
-            // Spawn new houses from left (faster during acceleration & last spurt)
+
             deliverySpawnTimer += dt;
             const spawnInterval = 1.35 / speedMultiplier;
             if (deliverySpawnTimer >= spawnInterval) {
@@ -1436,7 +1216,6 @@
         function triggerDeliveryAction() {
             if (currentGameType !== 'delivery') return;
 
-            // Drop gift animation from Santa (top center)
             const gift = document.createElement('div');
             gift.textContent = '🎁';
             gift.className = 'absolute left-1/2 -translate-x-1/2 text-4xl transition-all duration-300 ease-in';
@@ -1449,7 +1228,6 @@
             });
             setTimeout(() => gift.remove(), 350);
 
-            // Check hit against houses inside drop zone (50% ± 11%)
             let hitTarget = false;
             for (let h of houses) {
                 if (Math.abs(h.x - 50) <= 11) {
@@ -1478,8 +1256,7 @@
         updateBestScoreBadges();
     </script>
 
-<!-- TEMP_JINGLE_BGM_START -->
-    <!-- Floating MP3 BGM Controller -->
+    <!-- BGM CONTROLLER UI -->
     <div id="tempBgmWidget" class="fixed bottom-4 right-4 z-50 bg-xmas-green/95 backdrop-blur-md border-2 border-xmas-gold/80 rounded-2xl p-3 shadow-2xl text-white w-64 transition-all">
         <div class="flex items-center justify-between gap-2 mb-2">
             <span class="font-display text-sm text-xmas-goldLight flex items-center gap-1">
@@ -1490,7 +1267,6 @@
             </button>
         </div>
 
-        <!-- Volume Control -->
         <div class="mb-2">
             <div class="flex items-center justify-between text-[11px] font-bold text-xmas-cream/90 mb-0.5">
                 <label for="tempBgmVolume">🔊 음량</label>
@@ -1500,7 +1276,6 @@
                 class="w-full accent-amber-400 cursor-pointer h-1.5 rounded-lg bg-white/20">
         </div>
 
-        <!-- Speed / Tempo Control -->
         <div>
             <div class="flex items-center justify-between text-[11px] font-bold text-xmas-cream/90 mb-0.5">
                 <label for="tempBgmSpeed">⏩ 속도</label>
@@ -1511,16 +1286,16 @@
         </div>
     </div>
 
+    <!-- THREE-TRACK MP3 BGM CONTROLLER -->
     <script>
-        /* -----------------------------------------
-           MP3 BGM CONTROLLER (GitHub Pages / Repo)
-           - Volume: 0% ~ 100% (Default 50%)
-           - Speed: 0.5x ~ 2.0x (Default 1.0x, playbackRate)
-        ----------------------------------------- */
         (function () {
-            const BGM_SRC = './assets/bgm.mp3';
+            const BGM_TRACKS = {
+                lobby: './assets/bgm.mp3',
+                game: './assets/bgm2.mp3',
+                result: './assets/bgm3.mp3'
+            };
 
-            const bgmAudio = new Audio(BGM_SRC);
+            const bgmAudio = new Audio();
             bgmAudio.loop = true;
             bgmAudio.preload = 'auto';
 
@@ -1530,15 +1305,16 @@
             const speedLabel = document.getElementById('tempBgmSpeedVal');
             const toggleBtn = document.getElementById('tempBgmToggleBtn');
 
-            let isBgmPlaying = true;
+            let isBgmEnabled = true;
             let currentVolume = 0.5;
             let currentSpeed = 1.0;
+            let currentTrack = null;
 
             bgmAudio.volume = currentVolume;
             bgmAudio.playbackRate = currentSpeed;
 
             function syncToggleButtonUI() {
-                if (isBgmPlaying) {
+                if (isBgmEnabled) {
                     toggleBtn.textContent = '🔇 BGM 끄기';
                     toggleBtn.classList.remove('bg-xmas-red', 'hover:bg-xmas-redLight');
                     toggleBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
@@ -1548,6 +1324,31 @@
                     toggleBtn.classList.add('bg-xmas-red', 'hover:bg-xmas-redLight');
                 }
             }
+
+            window.changeTempBgm = async function (trackName) {
+                const newTrack = BGM_TRACKS[trackName];
+
+                if (!newTrack) {
+                    console.warn('등록되지 않은 BGM:', trackName);
+                    return;
+                }
+
+                if (currentTrack !== newTrack) {
+                    currentTrack = newTrack;
+                    bgmAudio.src = newTrack;
+                    bgmAudio.load();
+                }
+
+                if (!isBgmEnabled) return;
+
+                try {
+                    bgmAudio.volume = currentVolume;
+                    bgmAudio.playbackRate = currentSpeed;
+                    await bgmAudio.play();
+                } catch (err) {
+                    console.warn('BGM 재생 오류:', err);
+                }
+            };
 
             volumeSlider.addEventListener('input', (e) => {
                 const pct = Number(e.target.value);
@@ -1562,33 +1363,33 @@
                 bgmAudio.playbackRate = currentSpeed;
             });
 
-            bgmAudio.addEventListener('error', () => {
-                isBgmPlaying = false;
-                syncToggleButtonUI();
-                alert('MP3 배경음악 파일을 불러오지 못했습니다. 파일 경로(./assets/bgm.mp3)를 확인해 주세요.');
-            });
-
             window.toggleTempBgm = async function () {
-                if (isBgmPlaying) {
-                    bgmAudio.pause();
-                    isBgmPlaying = false;
-                    syncToggleButtonUI();
-                } else {
-                    try {
-                        bgmAudio.volume = currentVolume;
-                        bgmAudio.playbackRate = currentSpeed;
-                        await bgmAudio.play();
-                        isBgmPlaying = true;
-                        syncToggleButtonUI();
-                    } catch (err) {
-                        console.warn('BGM 재생 오류:', err);
-                        isBgmPlaying = false;
-                        syncToggleButtonUI();
+                isBgmEnabled = !isBgmEnabled;
+
+                if (isBgmEnabled) {
+                    if (!currentTrack) {
+                        await window.changeTempBgm('lobby');
+                    } else {
+                        try {
+                            bgmAudio.volume = currentVolume;
+                            bgmAudio.playbackRate = currentSpeed;
+                            await bgmAudio.play();
+                        } catch (err) {
+                            console.warn('BGM 재생 오류:', err);
+                        }
                     }
+                } else {
+                    bgmAudio.pause();
                 }
+
+                syncToggleButtonUI();
             };
+
+            syncToggleButtonUI();
+
+            // 처음에는 로비 BGM을 재생 시도
+            window.changeTempBgm('lobby');
         })();
     </script>
-<!-- TEMP_JINGLE_BGM_END -->
 </body>
 </html>
