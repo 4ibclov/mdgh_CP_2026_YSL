@@ -519,7 +519,7 @@
                 <div id="deliveryContainer" class="w-full max-w-4xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 border-4 border-xmas-gold/50 rounded-3xl p-4 sm:p-5 shadow-2xl transition-colors relative">
                     <div class="text-center mb-3">
                         <h3 class="font-display text-xl sm:text-2xl text-xmas-goldLight">
-                            화살표(↓)가 있는 집이 산타 밑에 오면 <span class="text-white underline">'지금!'</span>을 누르세요!
+                            화살표(⬇️)가 있는 집이 산타 밑에 오면 <span class="text-white underline">'지금!'</span>을 누르세요!
                         </h3>
                     </div>
 
@@ -1007,7 +1007,8 @@
             '편식하지 않고 채소를 골고루 먹었어요',
             '친구에게 고운 말을 쓰고 먼저 사과했어요',
             '할머니 어깨를 주물러 드렸어요',
-            '자기 방 장난감을 스스로 정리했어요'
+            '자기 방 장난감을 스스로 정리했어요',
+            '싸우고 나서 친구에게 먼저 화해하자고 했어요.'
         ];
         const BAD_DEEDS = [
             '동생의 과자를 몰래 뺏어 먹고 안 줬어요',
@@ -1017,7 +1018,8 @@
             '반 친구를 놀리고 울렸어요',
             '채소를 식탁 밑에 몰래 버렸어요',
             '엘리베이터 버튼을 전부 다 누르고 도망쳤어요',
-            '양치질하는 척만 하고 물만 뱉었어요'
+            '양치질하는 척만 하고 물만 뱉었어요',
+            '친구를 못생겼다고 놀렸어요.'
         ];
         const HAPPY_KAOMOJI = ['(≧◡≦)', '(＾▽＾)', '(*^▽^*)', 'ヽ(^o^)丿', '(o^▽^o)'];
         const SAD_KAOMOJI = ['(；ω；)', '(T_T)', '(ಥ﹏ಥ)', '(´；ω；`)', '(｡•́︿•̀｡)'];
@@ -1104,10 +1106,10 @@
         /* -----------------------------------------
            GAME 2: 소원에 따른 선물 고르기 (Gift Selection)
         ----------------------------------------- */
-        const GIFT_COLORS = ['빨간색', '파란색', '노란색', '초록색', '분홍색'];
-        const GIFT_SIZES = ['아주 큰', '아담하고 작은'];
-        const GIFT_FEATURES = ['반짝이는 불빛이 나는', '신나는 소리가 나는', '부드러운 털이 달린', '바퀴가 굴러가는'];
-        const GIFT_ITEMS = ['로봇', '곰인형', '자동차', '마법봉', '기차'];
+        const GIFT_COLORS = ['빨간색', '파란색', '노란색', '초록색', '분홍색', '하늘색', '보라색', '무지개색'];
+        const GIFT_SIZES = ['아주 큰', '아담하고 작은', '손에 들어올 크기의'];
+        const GIFT_FEATURES = ['반짝이는 불빛이 나는', '신나는 소리가 나는', '부드러운 털이 달린', '바퀴가 굴러가는', '귀여운 리본이 묶여 있는', '말랑말랑하고 귀여운'];
+        const GIFT_ITEMS = ['로봇', '곰인형', '자동차', '마법봉', '기차', '배게', '동화책', '피규어', '키링', '연필', '신발'];
 
         let currentGiftData = null;
         let currentGiftStep = 0; // 0, 1, 2
@@ -1528,7 +1530,7 @@
             const speedLabel = document.getElementById('tempBgmSpeedVal');
             const toggleBtn = document.getElementById('tempBgmToggleBtn');
 
-            let isBgmPlaying = false;
+            let isBgmPlaying = true;
             let currentVolume = 0.5;
             let currentSpeed = 1.0;
 
